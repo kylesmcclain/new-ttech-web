@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CTASection from "../components/CTASection.astro";
+import PageHero from "../components/PageHero.astro";
+
+const base = import.meta.env.BASE_URL;
+const path = (href = "") => `${base}${base.endsWith("/") || !href ? "" : "/"}${href}`;
+---
+
+<BaseLayout
+  title="Cloud & Microsoft 365 | Techordia"
+  description="Microsoft 365 tenant management, secure configuration, license optimization, and cloud productivity support."
+  active="cloud-microsoft-365/"
+>
+  <PageHero
+    active="Cloud & Microsoft 365"
+    title="Make Microsoft 365 easier to manage, secure, and budget."
+    text="Techordia helps configure, maintain, and optimize the cloud productivity platforms your team uses every day."
+    ctaHref={path("contact/")}
+    secondaryHref={path("services/")}
+    secondaryText="All Services"
+  />
+
+  <section class="split-section">
+    <div data-reveal>
+      <p class="section-label">Cloud Operations</p>
+      <h2>Productivity platforms need standards, not guesswork.</h2>
+      <p>
+        We translate tenant settings, access controls, license usage, and collaboration
+        needs into clear operational decisions.
+      </p>
+    </div>
+    <div class="stack-list" data-reveal>
+      <article><h3>Secure Configuration</h3><p>Set practical defaults for identity, access, collaboration, and administrative control.</p></article>
+      <article><h3>License Optimization</h3><p>Align seats and plans to actual business needs so spend stays visible.</p></article>
+      <article><h3>Ongoing Management</h3><p>Support users, groups, mailboxes, sharing, and platform changes as the organization evolves.</p></article>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

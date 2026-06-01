@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CTASection from "../components/CTASection.astro";
+import PageHero from "../components/PageHero.astro";
+
+const base = import.meta.env.BASE_URL;
+const path = (href = "") => `${base}${base.endsWith("/") || !href ? "" : "/"}${href}`;
+---
+
+<BaseLayout
+  title="Cybersecurity & Backup | Techordia"
+  description="Practical cybersecurity controls, backup verification, recovery planning, and insurer-aware risk reduction for SMBs."
+  active="cybersecurity-backup/"
+>
+  <PageHero
+    active="Cybersecurity & Backup"
+    title="Reduce risk without turning IT into noise."
+    text="Security only works when it is deployed, monitored, explained, and recoverable. Techordia keeps the controls practical and tied to business risk."
+    ctaHref={path("contact/")}
+    secondaryHref={path("the-techordia-way/")}
+    secondaryText="Our Approach"
+  />
+
+  <section class="three-column-section">
+    <article data-reveal>
+      <h2>Security Stack</h2>
+      <p>Deploy and manage controls that protect users, endpoints, identities, and daily operations.</p>
+    </article>
+    <article data-reveal>
+      <h2>Backup Verification</h2>
+      <p>Check that backups exist, complete successfully, and map to real recovery expectations.</p>
+    </article>
+    <article data-reveal>
+      <h2>Recovery Planning</h2>
+      <p>Define what needs to come back first and what the business should expect during disruption.</p>
+    </article>
+  </section>
+
+  <section class="dark-callout" data-reveal>
+    <h2>Designed for real SMB pressure.</h2>
+    <p>
+      Cyber insurance, customer expectations, and hybrid work all raise the bar.
+      Techordia helps leaders understand the practical next moves without burying
+      the business in jargon.
+    </p>
+  </section>
+
+  <CTASection />
+</BaseLayout>

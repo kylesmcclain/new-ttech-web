@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CTASection from "../components/CTASection.astro";
+import PageHero from "../components/PageHero.astro";
+import { services } from "../data/site";
+
+const base = import.meta.env.BASE_URL;
+const path = (href = "") => `${base}${base.endsWith("/") || !href ? "" : "/"}${href}`;
+---
+
+<BaseLayout
+  title="Services | Techordia"
+  description="Managed IT, help desk, cybersecurity, backup, Microsoft 365, and strategic IT guidance for growing Bay Area SMBs."
+  active="services/"
+>
+  <PageHero
+    active="Services"
+    title="One partner for secure, reliable business technology."
+    text="Techordia combines day-to-day support, proactive management, security, cloud administration, and strategic guidance into a predictable operating model."
+    ctaHref={path("contact/")}
+    secondaryHref={path("the-techordia-way/")}
+    secondaryText="The Techordia Way"
+  />
+
+  <section class="service-detail-grid">
+    {services.map((service) => (
+      <article class="detail-card" data-reveal>
+        <span>{service.number}</span>
+        <h2>{service.title}</h2>
+        <p>{service.summary}</p>
+        <ul>
+          {service.points.map((point) => <li>{point}</li>)}
+        </ul>
+        <a href={path(service.href)}>Learn more</a>
+      </article>
+    ))}
+  </section>
+
+  <CTASection />
+</BaseLayout>

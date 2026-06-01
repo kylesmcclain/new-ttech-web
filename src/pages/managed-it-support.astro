@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CTASection from "../components/CTASection.astro";
+import PageHero from "../components/PageHero.astro";
+
+const base = import.meta.env.BASE_URL;
+const path = (href = "") => `${base}${base.endsWith("/") || !href ? "" : "/"}${href}`;
+---
+
+<BaseLayout
+  title="Managed IT & Support | Techordia"
+  description="Proactive managed IT services, responsive help desk, onsite support, endpoint care, server care, and network management."
+  active="managed-it-support/"
+>
+  <PageHero
+    active="Managed IT & Support"
+    title="Your day-to-day IT team, built for consistency."
+    text="We monitor, patch, troubleshoot, document, and standardize the systems your team depends on so support feels clear instead of reactive."
+    ctaHref={path("contact/")}
+    secondaryHref={path("services/")}
+    secondaryText="All Services"
+  />
+
+  <section class="split-section">
+    <div data-reveal>
+      <p class="section-label">Operate</p>
+      <h2>Reliable support starts with ownership.</h2>
+      <p>
+        Techordia helps keep endpoints, servers, networks, and user workflows visible
+        and manageable. Issues are handled with practical escalation and documented
+        follow-through.
+      </p>
+    </div>
+    <div class="stack-list" data-reveal>
+      <article><h3>Monitoring & Patching</h3><p>Keep critical systems current and visible before small issues become outages.</p></article>
+      <article><h3>Help Desk</h3><p>Remote support for daily user issues, access problems, applications, and device questions.</p></article>
+      <article><h3>Onsite Support</h3><p>Hands-on help for hardware, network, office, and workflow issues when remote work is not enough.</p></article>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

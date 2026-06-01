@@ -1,0 +1,100 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ButtonLink from "../components/ButtonLink.astro";
+import CTASection from "../components/CTASection.astro";
+import ProcessTimeline from "../components/ProcessTimeline.astro";
+import ServiceRail from "../components/ServiceRail.astro";
+import { company, fitPoints, reviewDeliverables } from "../data/site";
+
+const base = import.meta.env.BASE_URL;
+const path = (href = "") => `${base}${base.endsWith("/") || !href ? "" : "/"}${href}`;
+---
+
+<BaseLayout
+  title="Techordia | Managed IT for Growing Bay Area Businesses"
+  description="Techordia delivers predictable, secure managed IT, cybersecurity, Microsoft 365, and strategic guidance for growing Bay Area SMBs."
+>
+  <section class="home-hero">
+    <canvas class="network-canvas" data-network-canvas aria-hidden="true"></canvas>
+    <div class="hero-noise" aria-hidden="true"></div>
+    <div class="home-hero-content" data-reveal>
+      <div class="hero-brand-lockup">
+        <img src={path("assets/brand/techordia-mark.svg")} alt="" />
+        <span>Techordia</span>
+      </div>
+      <h1>Predictable, secure IT for growing SMBs.</h1>
+      <p>
+        Techordia acts as your outsourced IT team, combining proactive management,
+        cybersecurity, and strategic guidance so you can focus on running your business.
+      </p>
+      <div class="hero-actions">
+        <ButtonLink href={path("contact/")}>Book a Review</ButtonLink>
+        <ButtonLink href={company.phoneHref} variant="secondary">Call {company.phone}</ButtonLink>
+      </div>
+    </div>
+    <div class="hero-status" aria-hidden="true" data-reveal>
+      <span>Assess</span>
+      <span>Stabilize</span>
+      <span>Operate</span>
+      <span>Improve</span>
+    </div>
+  </section>
+
+  <section class="intro-band" data-reveal>
+    <div>
+      <h2>Managed IT for leaders who need technology to stop being a distraction.</h2>
+    </div>
+    <p>
+      We help small and mid-sized businesses keep systems secure, reliable, and ready
+      for growth through clear standards, responsive support, and practical roadmaps.
+    </p>
+  </section>
+
+  <section class="section-wrap">
+    <div class="section-heading" data-reveal>
+      <p class="section-label">Services</p>
+      <h2>From daily support to board-level technology planning.</h2>
+      <a href={path("services/")}>View all services</a>
+    </div>
+    <ServiceRail />
+  </section>
+
+  <section class="split-section dark-surface">
+    <div data-reveal>
+      <p class="section-label">Who We Serve</p>
+      <h2>Bay Area SMBs ready to move beyond reactive IT.</h2>
+      <p>
+        Techordia is a strong fit for 20-200 employee organizations that rely on
+        technology to serve customers and manage daily operations.
+      </p>
+    </div>
+    <ul class="check-list" data-reveal>
+      {fitPoints.map((point) => <li>{point}</li>)}
+    </ul>
+  </section>
+
+  <section class="section-wrap">
+    <div class="section-heading" data-reveal>
+      <p class="section-label">The Techordia Way</p>
+      <h2>A practical operating model: assess, stabilize, operate, improve.</h2>
+      <a href={path("the-techordia-way/")}>See the approach</a>
+    </div>
+    <ProcessTimeline />
+  </section>
+
+  <section class="review-panel" data-reveal>
+    <div>
+      <p class="section-label">Next Step</p>
+      <h2>IT Risk & Reliability Review</h2>
+      <p>
+        A focused review for SMB leaders who are not sure their current IT setup is
+        good enough, or who are frustrated with inconsistent service.
+      </p>
+    </div>
+    <ul>
+      {reviewDeliverables.map((item) => <li>{item}</li>)}
+    </ul>
+  </section>
+
+  <CTASection />
+</BaseLayout>

@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CTASection from "../components/CTASection.astro";
+import PageHero from "../components/PageHero.astro";
+import ProcessTimeline from "../components/ProcessTimeline.astro";
+
+const base = import.meta.env.BASE_URL;
+const path = (href = "") => `${base}${base.endsWith("/") || !href ? "" : "/"}${href}`;
+---
+
+<BaseLayout
+  title="The Techordia Way"
+  description="The Techordia Way is a practical operating model for predictable, secure IT: assess, stabilize, operate, and improve."
+  active="the-techordia-way/"
+>
+  <PageHero
+    active="The Techordia Way"
+    title="A clearer operating model for predictable, secure IT."
+    text="More detail is coming soon. For now, this is the foundation: practical review, risk-first stabilization, consistent daily operations, and steady improvement."
+    ctaHref={path("contact/")}
+    secondaryHref={path("services/")}
+    secondaryText="Explore Services"
+  />
+
+  <section class="way-intro" data-reveal>
+    <div>
+      <h2>Built for SMB leaders who need clarity, not complexity.</h2>
+    </div>
+    <p>
+      The Techordia Way is how we connect technical work to business outcomes:
+      reduce risk, improve reliability, support users, and make IT decisions easier
+      to understand. This page will expand as the methodology is clarified next month.
+    </p>
+  </section>
+
+  <section class="section-wrap">
+    <div class="section-heading" data-reveal>
+      <p class="section-label">Current Framework</p>
+      <h2>Assess, stabilize, operate, improve.</h2>
+    </div>
+    <ProcessTimeline />
+  </section>
+
+  <section class="dark-callout" data-reveal>
+    <h2>What stays consistent.</h2>
+    <p>
+      Responsiveness, transparency, practical standards, security-aware decisions,
+      and measurable progress. The specifics will evolve, but the operating principle
+      remains simple: make technology easier to trust.
+    </p>
+  </section>
+
+  <CTASection />
+</BaseLayout>

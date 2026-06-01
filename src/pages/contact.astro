@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ButtonLink from "../components/ButtonLink.astro";
+import PageHero from "../components/PageHero.astro";
+import { company, reviewDeliverables } from "../data/site";
+
+const base = import.meta.env.BASE_URL;
+const path = (href = "") => `${base}${base.endsWith("/") || !href ? "" : "/"}${href}`;
+---
+
+<BaseLayout
+  title="Contact Techordia"
+  description="Book an IT Risk & Reliability Review with Techordia or contact support by phone or email."
+  active="contact/"
+>
+  <PageHero
+    active="Contact"
+    title="Book an IT Risk & Reliability Review."
+    text="Start with a focused look at your current IT and security posture, the highest-value risks, and the practical improvements that would make support more predictable."
+    ctaHref={company.emailHref}
+    ctaText="Email Support"
+    secondaryHref={company.phoneHref}
+    secondaryText={`Call ${company.phone}`}
+  />
+
+  <section class="contact-grid">
+    <article class="contact-panel" data-reveal>
+      <h2>What you get</h2>
+      <ul>
+        {reviewDeliverables.map((item) => <li>{item}</li>)}
+      </ul>
+    </article>
+    <article class="contact-panel" data-reveal>
+      <h2>Contact</h2>
+      <p><strong>Email</strong><br /><a href={company.emailHref}>{company.email}</a></p>
+      <p><strong>Phone</strong><br /><a href={company.phoneHref}>{company.phone}, option 1</a></p>
+      <p><strong>Office</strong><br />{company.address}</p>
+      <div class="contact-actions">
+        <ButtonLink href={company.emailHref}>Start by Email</ButtonLink>
+        <ButtonLink href={path("services/")} variant="secondary">Review Services</ButtonLink>
+      </div>
+    </article>
+  </section>
+</BaseLayout>

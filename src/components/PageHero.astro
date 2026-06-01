@@ -1,0 +1,41 @@
+---
+import ButtonLink from "./ButtonLink.astro";
+
+interface Props {
+  title: string;
+  text: string;
+  active?: string;
+  ctaHref?: string;
+  ctaText?: string;
+  secondaryHref?: string;
+  secondaryText?: string;
+}
+
+const {
+  title,
+  text,
+  active = "",
+  ctaHref,
+  ctaText = "Book a Review",
+  secondaryHref,
+  secondaryText,
+} = Astro.props;
+---
+
+<section class="page-hero" data-reveal>
+  <div class="page-hero-copy">
+    <p class="section-label">{active || "Techordia"}</p>
+    <h1>{title}</h1>
+    <p>{text}</p>
+    {(ctaHref || secondaryHref) && (
+      <div class="hero-actions">
+        {ctaHref && <ButtonLink href={ctaHref}>{ctaText}</ButtonLink>}
+        {secondaryHref && <ButtonLink href={secondaryHref} variant="secondary">{secondaryText}</ButtonLink>}
+      </div>
+    )}
+  </div>
+  <div class="page-hero-visual" aria-hidden="true">
+    <div class="signal-grid"></div>
+    <div class="signal-core"></div>
+  </div>
+</section>

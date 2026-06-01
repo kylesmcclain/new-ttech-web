@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CTASection from "../components/CTASection.astro";
+import PageHero from "../components/PageHero.astro";
+import ProcessTimeline from "../components/ProcessTimeline.astro";
+
+const base = import.meta.env.BASE_URL;
+const path = (href = "") => `${base}${base.endsWith("/") || !href ? "" : "/"}${href}`;
+---
+
+<BaseLayout
+  title="About Techordia"
+  description="Techordia is a Bay Area MSP helping growing SMBs build secure, reliable, and well-managed IT environments."
+  active="about/"
+>
+  <PageHero
+    active="About"
+    title="A managed IT partner for growth-minded SMBs."
+    text="Techordia helps leaders eliminate technology distractions so they can focus on customers, teams, and new opportunities."
+    ctaHref={path("contact/")}
+    secondaryHref={path("the-techordia-way/")}
+    secondaryText="The Techordia Way"
+  />
+
+  <section class="mission-grid">
+    <article data-reveal>
+      <p class="section-label">Vision</p>
+      <h2>Be the most trusted IT partner for growth-minded SMBs.</h2>
+      <p>
+        We help eliminate technology distractions so leaders can focus on customers,
+        teams, and new opportunities.
+      </p>
+    </article>
+    <article data-reveal>
+      <p class="section-label">Mission</p>
+      <h2>Deliver secure, reliable, and well-managed IT environments.</h2>
+      <p>
+        We translate complex technology decisions into clear operational and financial
+        outcomes, building long-term partnerships through responsiveness, transparency,
+        and measurable results.
+      </p>
+    </article>
+  </section>
+
+  <section class="section-wrap">
+    <div class="section-heading" data-reveal>
+      <p class="section-label">How We Work</p>
+      <h2>Assess. Stabilize. Operate. Improve.</h2>
+    </div>
+    <ProcessTimeline />
+  </section>
+
+  <CTASection />
+</BaseLayout>

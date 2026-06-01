@@ -1,0 +1,13 @@
+---
+import { processSteps } from "../data/site";
+---
+
+<div class="process-timeline" data-reveal>
+  {processSteps.map((step) => (
+    <article class="process-step">
+      <span>{step.number}</span>
+      <h3>{step.title}</h3>
+      <p>{step.text}</p>
+    </article>
+  ))}
+</div>

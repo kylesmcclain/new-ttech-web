@@ -1,0 +1,16 @@
+---
+import { services } from "../data/site";
+
+const base = import.meta.env.BASE_URL;
+const path = (href = "") => `${base}${base.endsWith("/") || !href ? "" : "/"}${href}`;
+---
+
+<div class="service-rail">
+  {services.map((service) => (
+    <a class="service-module" href={path(service.href)} data-reveal>
+      <span>{service.number}</span>
+      <h3>{service.title}</h3>
+      <p>{service.summary}</p>
+    </a>
+  ))}
+</div>

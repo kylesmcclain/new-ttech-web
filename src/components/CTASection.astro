@@ -1,0 +1,21 @@
+---
+import ButtonLink from "./ButtonLink.astro";
+import { company } from "../data/site";
+
+const base = import.meta.env.BASE_URL;
+const path = (href = "") => `${base}${base.endsWith("/") || !href ? "" : "/"}${href}`;
+---
+
+<section class="cta-section" data-reveal>
+  <div>
+    <h2>Start with an IT Risk & Reliability Review.</h2>
+    <p>
+      Get a concise view of your current IT posture, the highest-value risks to address,
+      and a roadmap for making support more predictable.
+    </p>
+  </div>
+  <div class="cta-actions">
+    <ButtonLink href={path("contact/")} variant="dark">Book a Review</ButtonLink>
+    <ButtonLink href={company.phoneHref} variant="secondary">Call {company.phone}</ButtonLink>
+  </div>
+</section>

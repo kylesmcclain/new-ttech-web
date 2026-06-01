@@ -1,0 +1,75 @@
+---
+import { company, navItems } from "../data/site";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  active?: string;
+}
+
+const { title, description, active = "" } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const path = (href = "") => `${base}${base.endsWith("/") || !href ? "" : "/"}${href}`;
+const canonical = new URL(path(active), Astro.site).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#06111f" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={path("favicon.svg")} />
+    <title>{title}</title>
+  </head>
+  <body data-page={active || "home"}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-site-header>
+      <a class="brand" href={path("")} aria-label="Techordia home">
+        <img src={path("assets/brand/techordia-mark.svg")} alt="" />
+        <span>Techordia</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span class="sr-only">Toggle navigation</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" data-site-nav>
+        {navItems.map((item) => (
+          <a href={path(item.href)} class:list={[item.href === active && "is-active"]}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <a class="header-cta" href={path("contact/")}>Book a Review</a>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <a class="brand" href={path("")} aria-label="Techordia home">
+          <img src={path("assets/brand/techordia-mark.svg")} alt="" />
+          <span>Techordia</span>
+        </a>
+        <p>Managed IT for growing Bay Area businesses.</p>
+      </div>
+      <div class="footer-links">
+        <a href={company.emailHref}>{company.email}</a>
+        <a href={company.phoneHref}>{company.phone}</a>
+        <span>{company.address}</span>
+      </div>
+    </footer>
+
+    <script is:inline type="module" src={path("scripts/site.js")}></script>
+  </body>
+</html>

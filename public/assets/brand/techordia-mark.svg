@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Techordia T mark</title>
+  <defs>
+    <linearGradient id="top" x1="30" y1="40" x2="158" y2="82" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1167dc"/>
+      <stop offset="1" stop-color="#16a7f4"/>
+    </linearGradient>
+    <linearGradient id="stem" x1="96" y1="52" x2="159" y2="226" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#19d9d1"/>
+      <stop offset="1" stop-color="#0ebc9e"/>
+    </linearGradient>
+    <linearGradient id="right" x1="127" y1="40" x2="232" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1dd8df"/>
+      <stop offset="1" stop-color="#10b99b"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#top)" d="M34 78 77 35h111l-43 43H34Z"/>
+  <path fill="url(#stem)" d="M112 88 142 57v143l-30 30V88Z"/>
+  <path fill="url(#right)" d="M157 35h65l-41 43h-28c-18 0-31 13-31 31v92l30-30v-57c0-20 12-32 31-32h33l42-47H157Z"/>
+</svg>
