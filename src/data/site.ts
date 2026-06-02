@@ -13,8 +13,6 @@ export const navItems = [
   { label: "Home", href: "" },
   { label: "Services", href: "services/" },
   { label: "The Techordia Way", href: "the-techordia-way/" },
-  { label: "Cybersecurity", href: "cybersecurity-backup/" },
-  { label: "Cloud & M365", href: "cloud-microsoft-365/" },
   { label: "About", href: "about/" },
   { label: "Contact", href: "contact/" },
 ];

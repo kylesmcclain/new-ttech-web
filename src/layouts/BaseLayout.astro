@@ -12,6 +12,8 @@ const { title, description, active = "" } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const path = (href = "") => `${base}${base.endsWith("/") || !href ? "" : "/"}${href}`;
 const canonical = new URL(path(active), Astro.site).toString();
+const serviceRoutes = new Set(["services/", "managed-it-support/", "cybersecurity-backup/", "cloud-microsoft-365/"]);
+const isActiveNav = (href: string) => href === active || (href === "services/" && serviceRoutes.has(active));
 ---
 
 <!doctype html>
@@ -23,32 +25,44 @@ const canonical = new URL(path(active), Astro.site).toString();
     <meta name="theme-color" content="#06111f" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={path("favicon.svg")} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <title>{title}</title>
   </head>
   <body data-page={active || "home"}>
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="utility-bar">
+      <span>Based in Alameda, serving Bay Area businesses</span>
+      <a href={company.phoneHref}>{company.phone}, option 1</a>
+    </div>
     <header class="site-header" data-site-header>
-      <a class="brand" href={path("")} aria-label="Techordia home">
-        <img src={path("assets/brand/techordia-mark.svg")} alt="" />
-        <span>Techordia</span>
-      </a>
+      <div class="site-header__inner">
+        <a class="brand" href={path("")} aria-label="Techordia home">
+          <img src={path("assets/brand/techordia-mark.svg")} alt="" />
+          <span>Techordia</span>
+        </a>
 
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span class="sr-only">Toggle navigation</span>
-      </button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span class="sr-only">Toggle navigation</span>
+        </button>
 
-      <nav class="site-nav" id="site-nav" data-site-nav>
-        {navItems.map((item) => (
-          <a href={path(item.href)} class:list={[item.href === active && "is-active"]}>
-            {item.label}
-          </a>
-        ))}
-      </nav>
+        <nav class="site-nav" id="site-nav" data-site-nav>
+          {navItems.map((item) => (
+            <a href={path(item.href)} class:list={[isActiveNav(item.href) && "is-active"]}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
 
-      <a class="header-cta" href={path("contact/")}>Book a Review</a>
+        <a class="header-cta" href={path("contact/")}>Book a Review</a>
+      </div>
     </header>
 
     <main id="main">

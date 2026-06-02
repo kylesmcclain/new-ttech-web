@@ -4,49 +4,110 @@ import ButtonLink from "../components/ButtonLink.astro";
 import CTASection from "../components/CTASection.astro";
 import ProcessTimeline from "../components/ProcessTimeline.astro";
 import ServiceRail from "../components/ServiceRail.astro";
-import { company, fitPoints, reviewDeliverables } from "../data/site";
+import { fitPoints, reviewDeliverables } from "../data/site";
 
 const base = import.meta.env.BASE_URL;
 const path = (href = "") => `${base}${base.endsWith("/") || !href ? "" : "/"}${href}`;
 ---
 
 <BaseLayout
-  title="Techordia | Managed IT for Growing Bay Area Businesses"
-  description="Techordia delivers predictable, secure managed IT, cybersecurity, Microsoft 365, and strategic guidance for growing Bay Area SMBs."
+  title="Techordia | The Operating Center for Your Company's IT"
+  description="Techordia runs day-to-day IT support, Microsoft 365, devices, security, and backups as one managed system for growing Bay Area businesses."
 >
   <section class="home-hero">
-    <canvas class="network-canvas" data-network-canvas aria-hidden="true"></canvas>
-    <div class="hero-noise" aria-hidden="true"></div>
-    <div class="home-hero-content" data-reveal>
-      <div class="hero-brand-lockup">
-        <img src={path("assets/brand/techordia-mark.svg")} alt="" />
-        <span>Techordia</span>
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="hero__grid-bg" aria-hidden="true"></div>
+    <div class="home-hero__inner">
+      <div class="home-hero__copy" data-reveal>
+        <p class="section-label">Managed IT - San Francisco Bay Area</p>
+        <h1>The operating center for your company's IT.</h1>
+        <p class="lede">
+          Techordia runs the day-to-day: support, Microsoft 365, devices, security,
+          and backups as one managed system. Your team stays productive; your risk stays low.
+        </p>
+        <div class="hero-actions">
+          <ButtonLink href={path("contact/")}>Book an IT Risk Review</ButtonLink>
+          <ButtonLink href={path("the-techordia-way/")} variant="secondary">How we work</ButtonLink>
+        </div>
+        <div class="kicker-row" aria-label="Techordia service values">
+          <span class="chip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.9 8 10 4.6-1.1 8-5 8-10V5l-8-3Z" /></svg>
+            Insurer-aligned security
+          </span>
+          <span class="chip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h2l2 5 4-12 2 7h6v2h-7l-2-6-3 9-3-7H3v-2Z" /></svg>
+            Proactive monitoring
+          </span>
+          <span class="chip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v2H4zm0 5h10v2H4zm0 5h16v2H4z" /></svg>
+            Flat monthly pricing
+          </span>
+        </div>
       </div>
-      <h1>Predictable, secure IT for growing SMBs.</h1>
-      <p>
-        Techordia acts as your outsourced IT team, combining proactive management,
-        cybersecurity, and strategic guidance so you can focus on running your business.
-      </p>
-      <div class="hero-actions">
-        <ButtonLink href={path("contact/")}>Book a Review</ButtonLink>
-        <ButtonLink href={company.phoneHref} variant="secondary">Call {company.phone}</ButtonLink>
+
+      <div class="home-hero__fx" data-reveal>
+        <div class="operating-map" aria-label="Techordia at the center of support, Microsoft 365, devices, security, backups, vendors, and projects">
+          <svg class="map-lines" viewBox="0 0 560 560" aria-hidden="true">
+            <defs>
+              <linearGradient id="mapEdge" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2f7bf6" stop-opacity="0.8" />
+                <stop offset="1" stop-color="#18c6c2" stop-opacity="0.8" />
+              </linearGradient>
+            </defs>
+            <circle class="map-ring" cx="280" cy="280" r="218"></circle>
+            <path d="M280 280 Q280 180 280 78" />
+            <path d="M280 280 Q390 190 470 144" />
+            <path d="M280 280 Q448 282 504 280" />
+            <path d="M280 280 Q392 390 470 456" />
+            <path d="M280 280 Q280 420 280 502" />
+            <path d="M280 280 Q164 392 90 456" />
+            <path d="M280 280 Q112 280 56 280" />
+          </svg>
+          <div class="map-node map-hub">
+            <span class="map-mark">T</span>
+            <strong>Techordia</strong>
+            <small>IT operating center</small>
+          </div>
+          <div class="map-node node-support"><strong>Support</strong><small>Tickets & onsite</small></div>
+          <div class="map-node node-m365"><strong>Microsoft 365</strong><small>Tenant & email</small></div>
+          <div class="map-node node-devices"><strong>Devices</strong><small>Endpoint care</small></div>
+          <div class="map-node node-security"><strong>Security</strong><small>Controls & risk</small></div>
+          <div class="map-node node-backups"><strong>Backups</strong><small>Verification</small></div>
+          <div class="map-node node-vendors"><strong>Vendors</strong><small>Coordination</small></div>
+          <div class="map-node node-projects"><strong>Projects</strong><small>Cutovers</small></div>
+        </div>
       </div>
     </div>
-    <div class="hero-status" aria-hidden="true" data-reveal>
-      <span>Assess</span>
-      <span>Stabilize</span>
-      <span>Operate</span>
-      <span>Improve</span>
+
+    <div class="hero__stats" data-reveal>
+      <div>
+        <strong>20-200</strong>
+        <span>Employees we support best</span>
+      </div>
+      <div>
+        <strong>24/7</strong>
+        <span>Monitoring of critical systems</span>
+      </div>
+      <div>
+        <strong>1 partner</strong>
+        <span>For support, security, and strategy</span>
+      </div>
+      <div>
+        <strong>Quarterly</strong>
+        <span>Business and roadmap reviews</span>
+      </div>
     </div>
   </section>
 
   <section class="intro-band" data-reveal>
     <div>
-      <h2>Managed IT for leaders who need technology to stop being a distraction.</h2>
+      <p class="section-label">Why Techordia</p>
+      <h2>One accountable team for the whole stack.</h2>
     </div>
     <p>
-      We help small and mid-sized businesses keep systems secure, reliable, and ready
-      for growth through clear standards, responsive support, and practical roadmaps.
+      No more guessing who owns the problem. We translate complex technology decisions
+      into clear operational and financial outcomes, then stand behind the result with
+      responsive support, practical standards, and a roadmap leaders can understand.
     </p>
   </section>
 
